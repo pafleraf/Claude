@@ -1,0 +1,33 @@
+ABATACEPT (ORENCIA®) Jeringa subcutánea 125 mg sem.
+ADALIMUMAB (HYRIMOZ®) pluma subcutánea
+ADALIMUMAB (YUFLYMA®) pluma subcutánea
+ANAKINRA (KINERET®) jeringa subcutánea
+ANIFROLUMAB (SAPHNELO®) IV
+ANIFROLUMAB (SAPHNELO®) sc
+APREMILAST (OTEZLA®) vo
+BARICITINIB (OLUMIANT®) vo
+BELILUMAB (BENLYSTA®) pluma subcutánea
+BIMEKIZUMAB (Bimzelx®) pluma subcutánea
+CANAKIMUMAB (ILARIS®)
+CERTOLIZUMAB PEGOL (CIMZIA®) pluma subcutánea
+Deucravacitinib (Sotyktu®) vo
+ETANERCEPT (ERELZI®) pluma subcutánea
+FILGOTINIB (JYSELECA®) vo
+GOLIMUMAB (SIMPONI®) pluma subcutánea
+GUSELKUMAB (TREMFYA®) Pluma subcutánea
+INFLIXIMAB (REMSINA®) Pluma subcutánea
+INFLIXIMAB (REMSIMA®) IV
+IXEKIZUMAB (TALTZ®) pluma subcutánea
+RISANKIZUMAB (SKYRIZI®) pluma subcutánea
+RITUXIMAB (RIXATHON®) IV
+SARILUMAB (KEVZARA®) pluma subcutánea
+SECUKINUMAB (COSENTYX®) pluma subcutánea
+TOCILIZUMAB (Tyenne®) pluma subcutánea
+TOCILIZUMAB (Avtozma®) pluma subcutánea
+TOCILIZUMAB (Avtozma®) IV
+TOFACITINIB (XELJANZ®) vo
+UPADACITINIB (RINVOQ™ ) vo
+USTEKINUMAB (STELARA®) Pluma subcutánea
+ROMOSOZUMAB (EVENITY®) pluma subcutánea
+ABALOPARATIDA (Eladynos®) pluma subcutánea
+TIRZEPATIDA (MOUNJARO®) pluma subcutánea

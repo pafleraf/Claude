@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Plantillas clínicas · v{{version}}</title>
+    <meta name="description" content="Gestor de plantillas, notas y calculadoras clínicas WebApp (.html) importables y exportables bilingüe (ES/CA) con bloque de inicio configurable, selector dinámico de medicación codificado por vía, impresión DIN A4 y corrector médico 100% local; funciona sin conexión (v{{version}})." />
+    <meta name="theme-color" content="#4f46e5" />
+    <!-- Diccionarios Hunspell incluidos: castellano RLA-ES (github.com/sbosio/rla-es; GPL-3.0/LGPL-3.0/MPL-1.1) y catalán Softcatalà (github.com/Softcatala/catalan-dict-tools; GPL-2.0/LGPL-2.1). -->
+<script><!--@incluir corrector/hunspell-lector.js--></script>
+<script type="text/plain" id="qvdic-es-aff"><!--@incluir corrector/diccionarios/es.aff.gz.b64--></script>
+<script type="text/plain" id="qvdic-es-dic"><!--@incluir corrector/diccionarios/es.dic.gz.b64--></script>
+<script type="text/plain" id="qvdic-ca-aff"><!--@incluir corrector/diccionarios/ca.aff.gz.b64--></script>
+<script type="text/plain" id="qvdic-ca-dic"><!--@incluir corrector/diccionarios/ca.dic.gz.b64--></script>
+<script type="module">
+<!--@incluir librerias/react.js-->
+<!--@incluir corrector/reglas-datos.js-->
+<!--@incluir corrector/motor-base.js-->
+<!--@incluir corrector/farmacos-aemps.js-->
+<!--@incluir corrector/motor-clinico.js-->
+<!--@incluir librerias/librerias.js-->
+<!--@incluir app/panel-corrector.js-->
+<!--@incluir app/historial-versiones.js-->
+<!--@incluir idioma/traduccion-catalan.js-->
+<!--@incluir app/datos-incrustados.js-->
+<!--@incluir farmacos/farmacos.js-->
+<!--@incluir farmacos/selector.js-->
+<!--@incluir calculadoras/registro.js-->
+<!--@incluir organizador/organizador.js-->
+<!--@incluir app/app.js-->
+</script>
+    <style>
+<!--@incluir estilos/app.css-->
+</style>
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
+
