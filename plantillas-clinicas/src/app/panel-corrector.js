@@ -8,7 +8,6 @@ function WL(e) {
 var GL = ({ stats: e, lang: t = `es`, onReset: n, onSimulateBatch: r, onGoToCompose: i }) => {
   let a = t === `ca`,
     o = e.s + e.g + e.t,
-    s = e.checks > 0 ? (e.totalLocalMs / e.checks).toFixed(1) : `1.2`,
     c = [
       {
         key: `s`,
@@ -46,12 +45,7 @@ var GL = ({ stats: e, lang: t = `es`, onReset: n, onSimulateBatch: r, onGoToComp
           : `Palabras duplicadas, puntuación clínica, espacios múltiples y barbarismos médicos`,
         pct: o > 0 ? Math.round((e.t / o) * 100) : 0,
       },
-    ],
-    l = [...c].sort((e2, t2) => t2.count - e2.count),
-    u = l[0],
-    d = +(e.checks * 0.45).toFixed(1),
-    f = a ? `Temps estalviat (s)` : `Tiempo ahorrado (s)`,
-    p = a ? `Errors corregits` : `Errores corregidos`;
+    ];
   return (0, $.jsxs)(`div`, {
     className: `lt-stats-mini`,
     style: { display: `flex`, alignItems: `center`, gap: `8px 12px`, flexWrap: `wrap`, fontSize: `13.5px` },

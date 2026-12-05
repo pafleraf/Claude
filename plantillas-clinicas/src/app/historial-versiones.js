@@ -1,6 +1,48 @@
 var KL = __incluirVersion(),
   qL = [
     {
+      version: `4.18.0`,
+      date: `2026-12-05`,
+      title: `Cierre de la auditoría: traducciones, accesibilidad y limpieza`,
+      tag: `Calidad`,
+      summary: `Últimos puntos de la auditoría del código.`,
+      changes: [
+        {
+          category: `Idioma`,
+          text: `Traducidos al catalán los textos que faltaban (Redactar, Calculadoras, Configuración, «Copiar fármaco», fechas) y retiradas 150 entradas obsoletas del diccionario.`,
+        },
+        {
+          category: `Accesibilidad`,
+          text: `Textos secundarios, naranjas y verdes con contraste suficiente (WCAG AA) y etiquetas para lectores de pantalla en los cuadros de medicamentos y diccionario.`,
+        },
+        {
+          category: `Privacidad`,
+          text: `Aviso en Configuración cuando la app se abre desde un archivo: en Chrome otras páginas locales comparten su almacenamiento.`,
+        },
+        {
+          category: `Corrección`,
+          text: `Importar una plantilla que estaba en la papelera la saca de la papelera (ya no se duplica al restaurarla). Limpieza de código sin uso.`,
+        },
+      ],
+    },
+    {
+      version: `4.17.0`,
+      date: `2026-12-05`,
+      title: `Política de seguridad y publicación con pruebas`,
+      tag: `Seguridad`,
+      summary: `La página solo puede conectarse a los correctores LanguageTool y cada versión nueva se publica únicamente si pasa todas las pruebas.`,
+      changes: [
+        {
+          category: `Seguridad`,
+          text: `Política de seguridad del contenido (CSP): ningún dato puede enviarse a servidores ajenos; solo se permiten LanguageTool público y local. También se aplica a las calculadoras.`,
+        },
+        {
+          category: `Calidad`,
+          text: `Publicación en tres pasos (montar → probar → publicar): si alguna prueba falla, la app no se sustituye.`,
+        },
+      ],
+    },
+    {
       version: `4.16.1`,
       date: `2026-12-05`,
       title: `Correcciones de la auditoría: fechas, guardado y copias de seguridad`,

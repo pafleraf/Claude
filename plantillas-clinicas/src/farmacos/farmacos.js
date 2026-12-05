@@ -60,8 +60,7 @@ function cR(e) {
   let t = (e || ``).trim(),
     n = t.split(/\s*\|\s*/),
     r = n[0].trim(),
-    i = n[1]?.trim() || ``,
-    a = null;
+    i = n[1]?.trim() || ``;
   let o = /\(([^)]+)\)/.exec(r),
     s = o ? o[1].trim() : ``,
     c = (o ? r.slice(0, o.index).trim() : r) || r,

@@ -275,8 +275,6 @@ Revisión en consultas externas en ___ semanas.
           re = S.g(`plantillas_med_pos`) === null || !!S.g(`plantillas_med_pos`),
           ie = false,
           ae = `primary`,
-          oe = ``,
-          se = `all`,
           ce = [`plantillas`, `notas`, `redactar`, `calculadoras`],
           le = S.g(`plantillas_start_block`),
           de = ce.includes(le) ? le : `plantillas`,
@@ -1345,7 +1343,7 @@ Revisión en consultas externas en ___ semanas.
           (globalThis.qvSp.onload(() => {
             (kt = null), Gt() && Kt(true);
             let e3 = document.getElementById(`qvdicst`);
-            e3 && (e3.textContent = qvDicSt());
+            e3 && ((e3.textContent = qvDicSt()), eR(e3, N));
           }),
           setTimeout(() => globalThis.qvSp.load(N === `ca` ? `ca` : `es`), 1500));
         let qt = () => {
@@ -1411,7 +1409,7 @@ Revisión en consultas externas en ___ semanas.
             ) +
             e3(`off`, `Desactivado`) +
             `</div></details><label class="rd" style="margin-top:10px"><input type="checkbox" id="ltlasa"${K.lasa !== false ? ` checked` : ``}> Avisar de fármacos con nombres parecidos (lista ISMP) y de pautas de riesgo (metotrexato diario)</label><label class="rd" style="margin-top:10px"><input type="checkbox" id="ltpk"${K.picky ? ` checked` : ``}> Revisión estricta por defecto (espacios múltiples, tipografía clínica y estilo formal)</label>
-          <label style="margin-top:10px">Diccionario médico personal (una palabra, sigla o epónimo por línea)</label><textarea id="ltdic" style="min-height:90px">${f2(
+          <label style="margin-top:10px">Diccionario médico personal (una palabra, sigla o epónimo por línea)</label><textarea id="ltdic" aria-label="${N === `ca` ? `Diccionari mèdic personal` : `Diccionario médico personal`}" style="min-height:90px">${f2(
             (K.dic || []).join(`
 `),
           )}</textarea><p class="mu" style="margin:6px 0 0">Vocabulario aprendido de tus plantillas y notas: <b>${qvLrn().size}</b> palabras (no se marcan como erratas) · Avisos ignorados: <b>${(K.ign || []).length}</b><br>Diccionarios completos: <span id="qvdicst">${qvDicSt()}</span>${(K.ign || []).length ? ` <button class="gh" data-a="ltignclr" style="padding:2px 8px">Volver a mostrarlos</button>` : ``}</p>
@@ -2673,7 +2671,13 @@ P.postMessage({type:"RESET_DONE",id:d.id,ok:!!b},"*");
                 : ``) +
               (ur
                 ? `<br>En la carpeta «${f2(ur.name)}»: <b>${a3 === null ? `sin permiso para leerla ahora` : hr(a3)}</b>`
-                : ``));
+                : ``) +
+              // Aviso de privacidad: en Chrome, todas las páginas abiertas desde el disco (file://)
+              // comparten el mismo almacenamiento, así que otro HTML local podría leer estos datos.
+              (location.protocol === `file:`
+                ? `<br><span class="mu">🔒 La app está abierta desde un archivo del ordenador. En Chrome, otras páginas HTML que abras desde el disco comparten este almacenamiento y podrían leer tus datos: usa un perfil de Chrome solo para esta app y no abras archivos HTML de origen desconocido en él.</span>`
+                : ``)),
+            eR(e3, N);
         }
         function wr() {
           let e3 = ee[0],
@@ -2721,7 +2725,7 @@ P.postMessage({type:"RESET_DONE",id:d.id,ok:!!b},"*");
         <section class="cfgc" id="medcard">
           <h3>Medicamentos asociados (${k.length})</h3>
           <p class="mu">Lista de medicamentos para el selector dinámico de Plantillas, Redactar y Notas. Cada fármaco se inserta tal y como lo escribas aquí. Si quieres tener una pauta opcional, escríbela tras una barra: <code>FÁRMACO (MARCA®) vía | posología</code>.</p>
-          <textarea id="medlist" style="min-height:180px;font-family:inherit;font-size:13px;line-height:1.5">${f2(
+          <textarea id="medlist" aria-label="${N === `ca` ? `Llista de medicaments` : `Lista de medicamentos`}" style="min-height:180px;font-family:inherit;font-size:13px;line-height:1.5">${f2(
             k.join(`
 `),
           )}</textarea>
@@ -3753,7 +3757,7 @@ P.postMessage({type:"RESET_DONE",id:d.id,ok:!!b},"*");
             r3 = uR(e3.title || ``, e3.cat || ``, n2),
             i2 = r3.hasPreviousSlot || ie,
             a3 = fR(n2, hi(te), i2 ? hi(ne) : ``, { forPreview: t3, isSwitch: i2, lang: N }),
-            fechas = marcarFechas(a3.html, fechasDe(e3.id), t3, dR),
+            fechas = marcarFechas(a3.html, fechasDe(e3.id), t3, dR, N),
             o2 = { ...e3, fmt: `html`, text: fechas.html };
           return {
             html: fechas.html,
@@ -3984,6 +3988,8 @@ P.postMessage({type:"RESET_DONE",id:d.id,ok:!!b},"*");
                 o: typeof e4.o == `number` ? e4.o : void 0,
               };
             n3 >= 0 ? ((E[n3] = r4), l2++) : (E.push(r4), c2++);
+            // Si esa plantilla estaba en la papelera, la versión importada (activa) la sustituye.
+            papeleraPlantillas = papeleraPlantillas.filter((x) => x.id !== t4);
           }),
             n2 &&
               Array.isArray(n2.papelera_plantillas) &&

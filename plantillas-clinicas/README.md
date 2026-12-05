@@ -6,13 +6,26 @@ La app sigue siendo **un único archivo**, `../Plantillas-clinicas.html`. Esta c
 
 1. Edita la pieza que toque dentro de `src/`.
 2. Si es una versión nueva, sube el número en `package.json` y añade la entrada al principio de `src/app/historial-versiones.js`.
-3. Monta la app: `npm run build`
-   - Escribe `../Plantillas-clinicas.html`.
-   - Guarda la versión anterior en `copias/`.
-4. Comprueba que todo sigue bien: `npm test`
-5. Opcional: deja el código con formato uniforme con `npm run formato`.
+3. Publica con `npm run build`. Esto:
+   - monta una versión candidata en `dist/`;
+   - le pasa **todas las pruebas** en Chrome;
+   - **solo si pasan**, sustituye `../Plantillas-clinicas.html` y guarda la anterior en `copias/`.
 
-La primera vez en un ordenador nuevo, ejecuta antes `npm install`. Solo hace falta para las pruebas.
+   Si alguna prueba falla, tu app no se toca.
+4. Opcional: deja el código con formato uniforme con `npm run formato`.
+
+Otros comandos:
+- `npm test`: prueba la app publicada.
+- `npm run build:sin-probar`: publica sin pasar las pruebas (solo para emergencias).
+- `npm run build:sin-datos`: crea y prueba una copia sin tu base clínica, para compartirla.
+
+La primera vez en un ordenador nuevo, ejecuta antes `npm install`.
+
+## Seguridad
+
+- La página lleva una **política de seguridad (CSP)** en `src/pagina.html`. Solo puede conectarse a los correctores LanguageTool (el público y uno local en `localhost`); nada más puede salir del navegador.
+- Si algún día usas un **servidor LanguageTool propio**, añade su dirección a `connect-src` en esa misma línea. Si no, el navegador lo bloqueará.
+- Al importar una copia de seguridad nunca se activa un corrector en red.
 
 ## Qué hay en cada carpeta
 

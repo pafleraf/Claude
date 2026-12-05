@@ -1,12 +1,13 @@
 {
   "name": "plantillas-clinicas",
-  "version": "4.16.1",
+  "version": "4.18.0",
   "private": true,
   "type": "module",
   "description": "Gestor de plantillas, notas y calculadoras clínicas (ES/CA) en un único archivo HTML.",
   "scripts": {
-    "build": "node build.mjs",
-    "build:sin-datos": "node build.mjs --sin-datos --salida=dist/Plantillas-clinicas-sin-datos.html",
+    "build": "node publicar.mjs",
+    "build:sin-probar": "node build.mjs",
+    "build:sin-datos": "node build.mjs --sin-datos --salida=dist/Plantillas-clinicas-sin-datos.html && node pruebas/humo.mjs dist/Plantillas-clinicas-sin-datos.html --sin-datos",
     "test": "node pruebas/humo.mjs",
     "formato": "prettier --print-width 110 --write \"src/**/*.js\" src/estilos/app.css \"pruebas/*.mjs\" build.mjs \"!src/librerias/**\""
   },

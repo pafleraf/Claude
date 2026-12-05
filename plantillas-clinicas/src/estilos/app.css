@@ -393,12 +393,12 @@
   --bg: #f6f6f8;
   --sf: #fff;
   --tx: #18181b;
-  --mu: #71717a;
+  --mu: #66666f; /* contraste ≥ 4,5 (WCAG AA) en todos los fondos claros */
   --ac: #4f46e5;
   --bl: #4f46e5;
-  --or: #c2410c;
+  --or: #b93c0a;
   --wi: #be123c;
-  --ok: #15803d;
+  --ok: #126c33;
   --bd: #e4e4e7;
   --bar: #f1f1f4;
   --hero: #fff;

@@ -6,6 +6,15 @@
     <title>Plantillas clínicas · v{{version}}</title>
     <meta name="description" content="Gestor de plantillas, notas y calculadoras clínicas WebApp (.html) importables y exportables bilingüe (ES/CA) con bloque de inicio configurable, selector dinámico de medicación codificado por vía, impresión DIN A4 y corrector médico 100% local; funciona sin conexión (v{{version}})." />
     <meta name="theme-color" content="#4f46e5" />
+    <!--
+      Política de seguridad (CSP): la página solo puede conectarse a los correctores LanguageTool
+      (público y local). Si los datos se cuelan en una copia o un pegado, no pueden enviarse a
+      ningún otro sitio. Para usar un servidor LanguageTool propio, añade su dirección a connect-src.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline' blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src data: blob: https://api.languagetool.org http://localhost:* http://127.0.0.1:*; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
     <!-- Diccionarios Hunspell incluidos: castellano RLA-ES (github.com/sbosio/rla-es; GPL-3.0/LGPL-3.0/MPL-1.1) y catalán Softcatalà (github.com/Softcatala/catalan-dict-tools; GPL-2.0/LGPL-2.1). -->
 <script><!--@incluir corrector/hunspell-lector.js--></script>
 <script type="text/plain" id="qvdic-es-aff"><!--@incluir corrector/diccionarios/es.aff.gz.b64--></script>

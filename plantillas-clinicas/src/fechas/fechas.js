@@ -36,7 +36,8 @@ function escribirFechaComo(modelo, fecha) {
 // de etiquetas). `cambios` = { númeroDeFecha: "nuevo texto" }.
 //   paraVista = true  → cada fecha se envuelve en un elemento pulsable
 //   paraVista = false → se escribe el texto final (para copiar o usar)
-function marcarFechas(html, cambios, paraVista, escapar) {
+function marcarFechas(html, cambios, paraVista, escapar, idioma = "es") {
+  const ca = idioma === "ca";
   let n = 0;
   const partes = String(html).split(/(<[^>]*>)/);
   for (let i = 0; i < partes.length; i += 2) {
@@ -46,7 +47,7 @@ function marcarFechas(html, cambios, paraVista, escapar) {
       const nuevo = cambios[indice];
       if (!paraVista) return nuevo || original;
       const visible = nuevo || original;
-      return `<span class="fecha-ph${nuevo ? " cambiada" : ""}" data-a="fechaabrir" data-i="${indice}" data-orig="${escapar(original)}" title="${nuevo ? `Fecha original: ${escapar(original)} · ` : ""}Pulsa para cambiar la fecha">${escapar(visible)}</span>`;
+      return `<span class="fecha-ph${nuevo ? " cambiada" : ""}" data-a="fechaabrir" data-i="${indice}" data-orig="${escapar(original)}" title="${nuevo ? `${ca ? "Data original" : "Fecha original"}: ${escapar(original)} · ` : ""}${ca ? "Prem per canviar la data" : "Pulsa para cambiar la fecha"}">${escapar(visible)}</span>`;
     });
   }
   return { html: partes.join(""), total: n };
