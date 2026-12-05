@@ -1,15 +1,17 @@
 {
   "name": "plantillas-clinicas",
-  "version": "4.15.0",
+  "version": "4.16.1",
   "private": true,
   "type": "module",
   "description": "Gestor de plantillas, notas y calculadoras clínicas (ES/CA) en un único archivo HTML.",
   "scripts": {
     "build": "node build.mjs",
     "build:sin-datos": "node build.mjs --sin-datos --salida=dist/Plantillas-clinicas-sin-datos.html",
-    "test": "node pruebas/humo.mjs"
+    "test": "node pruebas/humo.mjs",
+    "formato": "prettier --print-width 110 --write \"src/**/*.js\" src/estilos/app.css \"pruebas/*.mjs\" build.mjs \"!src/librerias/**\""
   },
   "devDependencies": {
+    "prettier": "3.3.3",
     "puppeteer-core": "22.15.0"
   }
 }

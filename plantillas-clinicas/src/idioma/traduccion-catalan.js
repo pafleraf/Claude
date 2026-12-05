@@ -1,4 +1,6 @@
 var YL = {
+    // Fechas con calendario (v4.16.0)
+    "📅 Pulsa una fecha subrayada para cambiarla.": `📅 Prem una data subratllada per canviar-la.`,
     // Papelera de plantillas (v4.15.0)
     "← Plantillas": `← Plantilles`,
     "Esta plantilla está en la papelera.": `Aquesta plantilla és a la paperera.`,

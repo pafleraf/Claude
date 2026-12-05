@@ -77,6 +77,53 @@ else {
     await pg.mouse.click(c.x, c.y);
     await espera(250);
     ok(await ev(() => document.querySelectorAll("#tpl-rt-preview .med-slot-ph").length === 2), "Clic en un fármaco puesto permite quitarlo");
+    // Fechas con calendario
+    const fecha0 = await ev(() => document.querySelector("#tpl-rt-preview .fecha-ph")?.textContent || "");
+    ok(/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(fecha0), "Las fechas de la plantilla aparecen pulsables", fecha0);
+    if (fecha0) {
+      c = await centro("#tpl-rt-preview .fecha-ph");
+      await pg.mouse.click(c.x, c.y);
+      await espera(200);
+      ok(await ev(() => { const k = document.getElementById("qvcal"); return !!k && !k.hidden && k.querySelectorAll(".cal-d").length >= 28; }), "Clic en una fecha abre el calendario");
+      c = await centro('#qvcal [data-cal="salto"][data-n="2"]');
+      await pg.mouse.click(c.x, c.y);
+      await espera(250);
+      const [d, m, a] = fecha0.split("/").map(Number);
+      const f = new Date(a, m - 1, d + 14);
+      const esperada = `${String(f.getDate()).padStart(2, "0")}/${String(f.getMonth() + 1).padStart(2, "0")}/${f.getFullYear()}`;
+      ok(await ev((e) => document.querySelector("#tpl-rt-preview .fecha-ph.cambiada")?.textContent === e, esperada), "«+2 sem» cambia la fecha a dos semanas después", esperada);
+      c = await centro("#tpl-rt-preview .fecha-ph.cambiada");
+      await pg.mouse.click(c.x, c.y);
+      await espera(200);
+      c = await centro('#qvcal .cal-d[data-d="1"]:not(.fuera)');
+      await pg.mouse.click(c.x, c.y);
+      await espera(250);
+      ok(await ev(() => /^0?1\//.test(document.querySelector("#tpl-rt-preview .fecha-ph.cambiada")?.textContent || "")), "Se puede elegir cualquier día en el calendario");
+      await clic('[data-a="use"]');
+      ok(await ev(() => /(^|\D)0?1\/\d{2}\/\d{4}/.test(document.getElementById("x")?.textContent || "")), "«Usar en Redactar» lleva la fecha cambiada");
+      await clic('[data-a="sec"][data-c="tpl"]');
+      await clic(`#sidebody [data-a="open"][data-id="${id}"]`);
+      ok(await ev((o) => document.querySelector("#tpl-rt-preview .fecha-ph")?.textContent === o && !document.querySelector(".fecha-ph.cambiada"), fecha0), "Al volver a abrir la plantilla, la fecha es la original");
+    }
+    // Atrás/Adelante del navegador: cada plantilla conserva solo sus propias fechas
+    const idB = await ev(() => { for (const e of document.querySelectorAll('#sidebody [data-a="open"]')) if (/^INBIO2\/SWO$/.test(e.textContent)) return e.dataset.id; });
+    if (idB && fecha0) {
+      await clic(`#sidebody [data-a="open"][data-id="${idB}"]`);
+      const fechaB = await ev(() => document.querySelector("#tpl-rt-preview .fecha-ph")?.textContent);
+      await clic(`#sidebody [data-a="open"][data-id="${id}"]`);
+      c = await centro("#tpl-rt-preview .fecha-ph");
+      await pg.mouse.click(c.x, c.y);
+      await espera(200);
+      c = await centro('#qvcal [data-cal="salto"][data-n="4"]');
+      await pg.mouse.click(c.x, c.y);
+      await espera(250);
+      await pg.goBack();
+      await espera(600);
+      ok(await ev((f) => document.querySelector("#tpl-rt-preview .fecha-ph")?.textContent === f && !document.querySelector(".fecha-ph.cambiada"), fechaB), "Atrás en el navegador: la otra plantilla no hereda la fecha cambiada", fechaB);
+      await pg.goForward();
+      await espera(600);
+      ok(await ev(() => !!document.querySelector("#tpl-rt-preview .fecha-ph.cambiada")), "Adelante: la plantilla conserva su propia fecha cambiada");
+    }
   }
 }
 
@@ -143,6 +190,37 @@ if (!sinDatos) {
   ok(await ev((n) => document.querySelectorAll('#sidebody [data-a="open"]').length === n && !document.querySelector('[data-a="tpap"]'), antes - 1), "Eliminar definitivamente la borra de la papelera");
   await clic('[data-a="undo"]'); // red de seguridad: Deshacer la recupera mientras la pestaña siga abierta
   ok(await ev(() => document.querySelectorAll('#sidebody [data-a="open"]').length) === antes, "Deshacer recupera la plantilla eliminada");
+}
+
+// 2d. Seguridad de datos: fallo al guardar e importación de copias
+if (!sinDatos) {
+  console.log("Seguridad de datos");
+  // Simula un disco lleno: el guardado en la base de datos del navegador se cancela.
+  await ev(() => {
+    const original = IDBObjectStore.prototype.put;
+    window.__putOriginal = original;
+    IDBObjectStore.prototype.put = function (...a) {
+      const r = original.apply(this, a);
+      if (a[1] === "plantillas_notes") this.transaction.abort();
+      return r;
+    };
+  });
+  if (!(await ev(() => !!document.querySelector('#sidebody [data-a="nnew"]')))) await clic('[data-a="sec"][data-c="notes"]');
+  await clic('[data-a="nnew"]');
+  await pg.focus("#nt");
+  await pg.keyboard.type("Nota que no se puede guardar");
+  await espera(1200);
+  ok(await ev(() => /No se pudo guardar/.test(document.getElementById("toast")?.textContent || "")), "Si falla el guardado de una nota, se avisa");
+  await ev(() => { IDBObjectStore.prototype.put = window.__putOriginal; });
+  // Una copia que intenta activar un corrector en red no lo consigue
+  await clic('[data-a="sec"][data-c="cfg"]');
+  const copia = JSON.stringify({ app: "plantillas-clinicas", plantillas: [{ id: "copiaprueba", title: "Copia de prueba", text: "Hola" }], corrector_config: { mode: "custom", url: "https://servidor-ajeno.example/v2", lang: "es" } });
+  const importado = await ev((c) => { const t = document.getElementById("bk"); if (!t) return false; t.value = c; document.querySelector('[data-a="imp"]')?.click(); return true; }, copia);
+  await espera(2000);
+  ok(importado, "Se puede importar una copia desde Configuración");
+  ok(await ev(() => /corrector en red/.test(document.getElementById("toast")?.textContent || "")), "Avisa de que la copia pedía un corrector en red");
+  await clic('[data-a="sec"][data-c="comp"]');
+  ok(await ev(() => /100% Local/.test(document.getElementById("app").textContent) && !/LanguageTool/.test(document.getElementById("app").textContent)), "El corrector sigue siendo local tras importar");
 }
 
 // 3. Notas: autocompletado de fármacos

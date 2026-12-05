@@ -1,6 +1,44 @@
 var KL = __incluirVersion(),
   qL = [
     {
+      version: `4.16.1`,
+      date: `2026-12-05`,
+      title: `Correcciones de la auditoría: fechas, guardado y copias de seguridad`,
+      tag: `Seguridad`,
+      summary: `Tres correcciones detectadas en la auditoría del código.`,
+      changes: [
+        {
+          category: `Corrección`,
+          text: `Las fechas cambiadas con el calendario se guardan por plantilla: al ir Atrás/Adelante en el navegador, otra plantilla ya no muestra una fecha que no es suya.`,
+        },
+        {
+          category: `Corrección`,
+          text: `Si el navegador no puede guardar (por ejemplo, disco lleno) se avisa siempre, también para notas, papelera, colores y fármacos; antes solo se avisaba de las plantillas.`,
+        },
+        {
+          category: `Seguridad`,
+          text: `Importar una copia de seguridad ya no puede activar un corrector que envíe el texto fuera del ordenador ni cambiar su dirección; si la copia lo pide, se avisa y se mantiene el corrector actual.`,
+        },
+      ],
+    },
+    {
+      version: `4.16.0`,
+      date: `2026-12-05`,
+      title: `Fechas de las plantillas con calendario`,
+      tag: `Plantillas`,
+      summary: `Las fechas que aparecen en una plantilla se pueden pulsar para elegir otra en un calendario mínimo, con atajos de semanas.`,
+      changes: [
+        {
+          category: `Nuevo`,
+          text: `En la vista de una plantilla, cada fecha (26/02/2026, 6/2/26, 26-02-2026…) aparece subrayada; al pulsarla se abre un calendario con atajos de −4, −2, −1, +1, +2 y +4 semanas respecto a la fecha original y botón para volver a ella.`,
+        },
+        {
+          category: `Interfaz`,
+          text: `La fecha cambiada se resalta, conserva el formato original y se incluye al copiar o al usar la plantilla en Redactar; la plantilla guardada no cambia.`,
+        },
+      ],
+    },
+    {
       version: `4.15.0`,
       date: `2026-11-30`,
       title: `Papelera de plantillas`,

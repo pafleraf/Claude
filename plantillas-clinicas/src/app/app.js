@@ -166,9 +166,12 @@ Revisión en consultas externas en ___ semanas.
                   r3 = n2.objectStore(`kv`);
                 return (
                   t3 == null ? r3.delete(e2) : r3.put(t3, e2),
-                  (n2.onabort = () => {
-                    e2 === `plantillas` && m();
-                  }),
+                  // El guardado termina después: si falla (p. ej. disco lleno), avisar sea cual sea el dato
+                  // (notas, papelera, colores, fármacos…), no solo las plantillas.
+                  (n2.onabort = n2.onerror =
+                    () => {
+                      m(e2);
+                    }),
                   true
                 );
               } catch {
@@ -225,7 +228,11 @@ Revisión en consultas externas en ___ semanas.
           return;
         }
         m = () =>
-          W(`No se pudo guardar en la base de datos del navegador. Descarga un respaldo ahora.`, 0, 9e3);
+          W(
+            `No se pudo guardar en la base de datos del navegador (¿disco lleno?). Tus últimos cambios podrían perderse: descarga un respaldo ahora.`,
+            0,
+            9e3,
+          );
         let f2 = (e3) =>
             String(e3).replace(
               /[&<>"]/g,
@@ -239,6 +246,10 @@ Revisión en consultas externas en ___ semanas.
           papeleraPlantillas = S.g(`plantillas_papelera`) || [],
           verPapeleraPlantillas = false,
           plantillaEnPapelera = null,
+          // Fechas cambiadas con el calendario, por plantilla: { idPlantilla: { númeroDeFecha: "texto" } }.
+          // Van por id para que, al ir Atrás/Adelante en el navegador, cada plantilla conserve solo las suyas.
+          fechasPorPlantilla = {},
+          fechasDe = (id) => fechasPorPlantilla[id] || (fechasPorPlantilla[id] = {}),
           D = S.g(`plantillas_rec`) || [],
           O = S.g(`plantillas_auto`) || [],
           k = S.g(`plantillas_meds`) || u.slice(),
@@ -3742,8 +3753,16 @@ P.postMessage({type:"RESET_DONE",id:d.id,ok:!!b},"*");
             r3 = uR(e3.title || ``, e3.cat || ``, n2),
             i2 = r3.hasPreviousSlot || ie,
             a3 = fR(n2, hi(te), i2 ? hi(ne) : ``, { forPreview: t3, isSwitch: i2, lang: N }),
-            o2 = { ...e3, fmt: `html`, text: a3.html };
-          return { html: a3.html, tObj: o2, slots: r3, injectedCount: a3.injectedCount, isSw: i2 };
+            fechas = marcarFechas(a3.html, fechasDe(e3.id), t3, dR),
+            o2 = { ...e3, fmt: `html`, text: fechas.html };
+          return {
+            html: fechas.html,
+            tObj: o2,
+            slots: r3,
+            injectedCount: a3.injectedCount,
+            isSw: i2,
+            fechas: fechas.total,
+          };
         }
         // ── Fármacos ─────────────────────────────────────────────────────────────
         // Selector único de fármacos (src/farmacos/selector.js), igual en Plantillas, Redactar y Notas.
@@ -3766,14 +3785,20 @@ P.postMessage({type:"RESET_DONE",id:d.id,ok:!!b},"*");
           },
           escapar: dR,
         });
+        // Calendario mínimo para cambiar las fechas de una plantilla (src/fechas/fechas.js).
+        const calendarioFechas = crearCalendario({ idioma: () => N });
         // Línea de ayuda bajo los editores de Notas y Redactar.
         function pistaEditorFarmacos() {
           return `<p class="mu hint qvm-hint">${N === `ca` ? `💉 Fàrmacs: escriu <b>+++</b>, <b>//</b> o <b>Fàrmac:</b> (o Ctrl+M) i tria del catàleg · clic sobre un +++ per omplir-lo` : `💉 Fármacos: escribe <b>+++</b>, <b>//</b> o <b>Fármaco:</b> (o Ctrl+M) y elige del catálogo · clic sobre un +++ para rellenarlo`}</p>`;
         }
         // Línea de ayuda sobre la vista de una plantilla con huecos de fármaco.
-        function pistaHuecosFarmacos(huecos) {
-          if (!huecos.hasPrimarySlot) return ``;
-          return `<p class="mu hint qvm-hint" id="med-hint">💉 Pulsa un hueco del texto para elegir el fármaco.${te || ne ? ` <button type="button" class="gh lnk" data-a="medclear">✕ Quitar fármacos</button>` : ``}</p>`;
+        function pistaHuecosFarmacos(huecos, fechas = 0) {
+          const partes = [];
+          huecos.hasPrimarySlot &&
+            partes.push(`<span>💉 Pulsa un hueco del texto para elegir el fármaco.</span>`);
+          fechas && partes.push(`<span>📅 Pulsa una fecha subrayada para cambiarla.</span>`);
+          if (!partes.length) return ``;
+          return `<p class="mu hint qvm-hint" id="med-hint">${partes.join(` · `)}${te || ne ? ` <button type="button" class="gh lnk" data-a="medclear">✕ Quitar fármacos</button>` : ``}</p>`;
         }
         // Vuelve a dibujar la vista de la plantilla tras elegir o quitar un fármaco.
         function xi() {
@@ -3785,7 +3810,7 @@ P.postMessage({type:"RESET_DONE",id:d.id,ok:!!b},"*");
           if (previa) previa.innerHTML = vista.html;
           const pista = document.getElementById(`med-hint`);
           if (pista) {
-            pista.outerHTML = pistaHuecosFarmacos(vista.slots);
+            pista.outerHTML = pistaHuecosFarmacos(vista.slots, vista.fechas);
             eR(document.getElementById(`med-hint`), N);
           }
         }
@@ -3842,7 +3867,7 @@ P.postMessage({type:"RESET_DONE",id:d.id,ok:!!b},"*");
               <span class="mu"${organizadorPlantillas.estiloColor(Xe(e4))}><span class="cat-swatch"></span>${f2(Xe(e4))}</span>
             </div>
             ${Kr()}<h2>${f2(e4.title)}</h2>
-            ${pistaHuecosFarmacos(t4.slots)}
+            ${pistaHuecosFarmacos(t4.slots, t4.fechas)}
             <div class="rt" id="tpl-rt-preview">${t4.html}</div>
             <div class="bar sticky-bar" style="align-items:center">
               <button class="or" data-a="copy">Copiar</button>
@@ -4026,9 +4051,22 @@ P.postMessage({type:"RESET_DONE",id:d.id,ok:!!b},"*");
             n2 && n2.corrector_config && typeof n2.corrector_config == `object`)
           ) {
             let e4 = n2.corrector_config;
+            // Seguridad: una copia de seguridad nunca puede activar un corrector que envíe el texto
+            // fuera del ordenador (servidor público o propio) ni cambiar su dirección. Solo se aceptan
+            // los modos locales; los de red se configuran a mano en Configuración.
+            const modoLocal = e4.mode === `clientside` || e4.mode === `off`;
+            if (typeof e4.mode == `string` && !modoLocal && e4.mode !== K.mode)
+              setTimeout(
+                () =>
+                  W(
+                    `La copia pedía usar un corrector en red; por seguridad se mantiene el corrector actual.`,
+                    0,
+                    9e3,
+                  ),
+                1500,
+              );
             if (
-              (typeof e4.mode == `string` && (K.mode = e4.mode),
-              typeof e4.url == `string` && (K.url = e4.url),
+              (modoLocal && (K.mode = e4.mode),
               typeof e4.lang == `string` && (K.lang = e4.lang),
               typeof e4.picky == `boolean` && (K.picky = e4.picky),
               Array.isArray(e4.dic))
@@ -4275,7 +4313,27 @@ P.postMessage({type:"RESET_DONE",id:d.id,ok:!!b},"*");
             } else if (n2 === `verreset`)
               confirm(`¿Restaurar el historial oficial de versiones eliminando notas personalizadas?`) &&
                 ((ee = JL([])), j(), W(`Historial oficial de versiones restaurado`), Ci());
-            else if (n2 === `medslotfocus`) {
+            else if (n2 === `fechaabrir`) {
+              // Clic en una fecha de la vista de plantilla: calendario para elegir otra.
+              const numero = +t3.dataset.i,
+                modelo = t3.dataset.orig,
+                original = leerFecha(modelo),
+                cambios = fechasDe(P);
+              if (!original) return;
+              calendarioFechas.abrir(t3, {
+                original,
+                actual: cambios[numero] ? leerFecha(cambios[numero]) : original,
+                alElegir: (fecha) => {
+                  const texto = escribirFechaComo(modelo, fecha);
+                  texto === modelo ? delete cambios[numero] : (cambios[numero] = texto);
+                  xi();
+                },
+                alRestaurar: () => {
+                  delete cambios[numero];
+                  xi();
+                },
+              });
+            } else if (n2 === `medslotfocus`) {
               // Clic en un hueco 💉 (o en un fármaco ya puesto) de la vista de plantilla.
               const segundo = t3.dataset.slot === `prev`;
               selectorFarmacos.abrirEnHueco(t3, {
@@ -4456,7 +4514,7 @@ P.postMessage({type:"RESET_DONE",id:d.id,ok:!!b},"*");
                 ].includes(n2) && e3.preventDefault(),
                 n2 === `open`)
               )
-                (P = i2), (F = `view`), (ie = false), (ae = `primary`), tt(i2);
+                (P = i2), (F = `view`), (ie = false), (ae = `primary`), delete fechasPorPlantilla[i2], tt(i2);
               else if (n2 === `back` || n2 === `cancel`) F = n2 === `cancel` && P && H() ? `view` : `list`;
               else if (n2 === `chip`) pe = a3;
               else if (n2 === `ren`) (me = pe), (F = `ren`);

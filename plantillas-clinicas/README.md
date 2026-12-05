@@ -10,6 +10,7 @@ La app sigue siendo **un único archivo**, `../Plantillas-clinicas.html`. Esta c
    - Escribe `../Plantillas-clinicas.html`.
    - Guarda la versión anterior en `copias/`.
 4. Comprueba que todo sigue bien: `npm test`
+5. Opcional: deja el código con formato uniforme con `npm run formato`.
 
 La primera vez en un ordenador nuevo, ejecuta antes `npm install`. Solo hace falta para las pruebas.
 
@@ -24,6 +25,7 @@ La primera vez en un ordenador nuevo, ejecuta antes `npm install`. Solo hace fal
 | `src/farmacos/farmacos.js` | Vía de administración, huecos `+++` / `Fármaco:` y relleno de fármacos | Sí |
 | `src/farmacos/selector.js` | **El selector de fármacos**: la lista única que usan Plantillas, Redactar y Notas | Sí |
 | `src/organizador/organizador.js` | **El organizador común** de Plantillas y Notas: categorías, colores, renombrar y eliminar | Sí |
+| `src/fechas/fechas.js` | Fechas pulsables en la vista de plantilla y el calendario mínimo | Sí |
 | `src/corrector/` | Motor del corrector, reglas y lector de diccionarios | Sí, con cuidado |
 | `src/corrector/diccionarios/` | Diccionarios Hunspell comprimidos (castellano y catalán) | No |
 | `src/idioma/traduccion-catalan.js` | Traducción ES→CA de la interfaz, una frase por línea | Sí: cada texto nuevo de la interfaz necesita su línea aquí |

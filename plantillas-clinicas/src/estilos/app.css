@@ -944,6 +944,137 @@ label {
 #tpl-rt-preview .med-slot-ph:hover {
   outline: 1px solid currentColor;
 }
+/* Fechas pulsables de la vista de plantilla y calendario mínimo */
+.fecha-ph {
+  cursor: pointer;
+  border-bottom: 1.5px dotted var(--ac);
+  border-radius: 3px;
+}
+.fecha-ph:hover {
+  background: color-mix(in srgb, var(--ac) 10%, transparent);
+}
+.fecha-ph.cambiada {
+  border-bottom-style: solid;
+  background: color-mix(in srgb, var(--ok) 16%, transparent);
+  color: var(--ok);
+  font-weight: 600;
+  padding: 0 2px;
+}
+#qvcal {
+  position: fixed;
+  z-index: 60;
+  width: 264px;
+  background: var(--sf);
+  color: var(--tx);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 12px 30px -10px #00000059;
+  padding: 8px;
+  font-size: 12.5px;
+}
+#qvcal[hidden] {
+  display: none;
+}
+#qvcal button {
+  margin: 0;
+  box-shadow: none;
+  font: inherit;
+}
+.cal-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px 6px;
+  text-transform: capitalize;
+}
+.cal-n {
+  border: 0;
+  background: 0 0;
+  color: var(--mu);
+  border-radius: 6px;
+  padding: 2px 9px;
+  font-size: 16px !important;
+}
+.cal-n:hover {
+  background: var(--hov);
+}
+.cal-g {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+.cal-w {
+  text-align: center;
+  color: var(--mu);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 0;
+}
+.cal-d {
+  border: 0;
+  background: 0 0;
+  color: var(--tx);
+  border-radius: 7px;
+  padding: 5px 0;
+  font-variant-numeric: tabular-nums;
+}
+.cal-d:hover {
+  background: var(--hov);
+}
+.cal-d.fuera {
+  color: var(--mu);
+  opacity: 0.55;
+}
+.cal-d.hoy {
+  font-weight: 700;
+  text-decoration: underline;
+}
+.cal-d.orig {
+  box-shadow: inset 0 0 0 1.5px var(--ac) !important;
+}
+.cal-d.sel {
+  background: var(--ac);
+  color: #fff;
+  font-weight: 700;
+}
+.cal-q {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 3px;
+  margin-top: 7px;
+}
+.cal-s {
+  border: 1px solid var(--bd);
+  background: var(--bar);
+  color: var(--tx);
+  border-radius: 6px;
+  padding: 3px 0;
+  font-size: 11px !important;
+  font-weight: 600;
+}
+.cal-s:hover {
+  border-color: var(--ac);
+  color: var(--ac);
+}
+.cal-f {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+  color: var(--mu);
+  font-size: 11.5px;
+}
+.cal-o {
+  border: 1px solid var(--bd);
+  background: var(--bar);
+  color: var(--mu);
+  border-radius: 6px;
+  padding: 2px 7px;
+  font-size: 11px !important;
+}
 .qvm-hint {
   margin: 4px 2px 0;
   font-size: 11.5px;
